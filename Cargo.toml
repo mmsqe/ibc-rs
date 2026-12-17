@@ -16,6 +16,8 @@ members = [
 exclude = [
     "tools/check-guide",
     "tools/query-events",
+    "vendor/tendermint-0.40.4",
+    "vendor/tendermint-proto-0.40.4",
 ]
 
 [workspace.dependencies]
@@ -127,6 +129,9 @@ uuid                     = "1.10.5"
 overflow-checks = true
 
 [patch.crates-io]
+# ML-DSA-65 validator keys of CometBFT v0.40, the overlay of informalsystems/hermes#4437
+tendermint       = { path = "vendor/tendermint-0.40.4" }
+tendermint-proto = { path = "vendor/tendermint-proto-0.40.4" }
 # tendermint                       = { git = "https://github.com/informalsystems/tendermint-rs.git", branch = "main" }
 # tendermint-rpc                   = { git = "https://github.com/informalsystems/tendermint-rs.git", branch = "main" }
 # tendermint-proto                 = { git = "https://github.com/informalsystems/tendermint-rs.git", branch = "main" }
